@@ -1,4 +1,4 @@
-const CACHE = "fitness-time-v3";
+const CACHE = "fitness-time-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,10 +7,7 @@ const ASSETS = [
   "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./fitness.svg",
-  "./food.svg",
-  "./time.svg",
-  "./prayer.svg"
+  "./me.jpg"
 ];
 
 self.addEventListener("install", event => {

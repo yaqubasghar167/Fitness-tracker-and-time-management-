@@ -55,6 +55,11 @@ button.danger{background:#3a1f2b;color:#ffd6d6;border:1px solid #5b2d3d}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 input,select{width:100%;background:#0a1a33;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.banner{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:170px;margin-bottom:12px;background:#0a1a33}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,58,.15) 0%,rgba(11,29,58,.25) 40%,rgba(11,29,58,.9) 100%)}
+.banner .cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--gold);text-shadow:0 2px 8px #000}
+textarea{width:100%;background:#0a1a33;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;min-height:70px;margin-bottom:8px}
 label{display:block;color:var(--muted);font-size:12px;margin:6px 0 4px}
 .checklist{display:grid;gap:7px}
 .check{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);cursor:pointer;margin:0}
@@ -98,11 +103,11 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </header>
 
 <nav aria-label="Sections">
-  <a href="#home">Home</a><a href="#fitness">Fitness</a><a href="#time">Focus</a><a href="#social">Screen time</a><a href="#prayer">Prayer</a><a href="#food">Food</a><a href="#progress">Progress</a><a href="#backup">Backup</a>
+  <a href="#home">Home</a><a href="#fitness">Fitness</a><a href="#time">Focus</a><a href="#social">Screen time</a><a href="#prayer">Prayer</a><a href="#learn">Learning</a><a href="#review">Weekly review</a><a href="#food">Food</a><a href="#progress">Progress</a><a href="#backup">Backup</a>
 </nav>
 
 <section id="home">
-  <div class="hero"><img src="./fitness.svg" alt="Dumbbell illustration"><div class="txt"><div class="muted" id="heroDay"></div><div class="quote" id="quote"></div></div></div>
+  <div class="hero"><img src="./me.jpg" alt="Motivational photo" style="height:200px;object-fit:cover;object-position:center 25%"><div class="txt"><div class="muted" id="heroDay"></div><div class="quote" id="quote"></div></div></div>
   <div class="grid three">
     <div class="card"><h2>Workout today</h2><div class="big" id="hWorkout">—</div><div class="muted" id="hStreak"></div></div>
     <div class="card"><h2>Prayers today</h2><div class="big" id="hPrayer">0 / 5</div><div class="bar"><i id="hPrayerBar"></i></div></div>
@@ -114,6 +119,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </section>
 
 <section id="fitness">
+  <div class="banner"><img src="./me.jpg" alt="Fitness" style="object-position:center 35%"><div class="cap">Stay consistent. Show up every day.</div></div>
   <div class="grid">
     <div class="card span">
       <h2>Today's workout</h2>
@@ -184,7 +190,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
       <input id="task2" placeholder="Priority 3">
     </div>
     <div class="card span">
-      <img src="./time.svg" alt="Clock illustration" class="art">
+      <div class="banner"><img src="./me.jpg" alt="Focus" style="object-position:center 30%"><div class="cap">Deep work, one 25-minute block at a time.</div></div>
       <h2>Tip</h2>
       <p class="muted">Start with your hardest task while your energy is high. Work in focused 25-minute blocks, then take a short break.</p>
     </div>
@@ -192,14 +198,23 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </section>
 
 <section id="social">
+  <div class="banner"><img src="./me.jpg" alt="Social" style="object-position:center 45%"><div class="cap">Use your screen time on purpose.</div></div>
   <div class="grid three" id="socialList"></div>
   <div class="row"><button class="danger" id="socReset">Reset today's screen time</button></div>
   <p class="muted">Start a timer when you open an app and stop it when you close it. For hard limits that lock apps, use your phone's Digital Wellbeing (Android) or Screen Time (iPhone) settings.</p>
 </section>
 
 <section id="prayer">
-  <img src="./prayer.svg" alt="Prayer illustration" class="art">
+  <div class="banner"><img src="./me.jpg" alt="Prayer" style="object-position:center 20%"><div class="cap">Five prayers, one steady rhythm.</div></div>
   <div class="grid">
+    <div class="card">
+      <h2>Dhikr counter</h2>
+      <div class="big gold" id="dCount">0 / 100</div>
+      <div class="bar"><i id="dBar"></i></div>
+      <div class="row"><button id="d1">+1</button><button id="d33">+33</button><button class="ghost" id="dReset">Reset today</button></div>
+      <label for="dGoal">Daily goal</label>
+      <input id="dGoal" type="number" min="1" max="10000">
+    </div>
     <div class="card">
       <h2>Next prayer</h2>
       <div class="big gold" id="nextName">—</div>
@@ -212,6 +227,32 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
       <p class="muted" id="prayerCount" style="margin-top:10px"></p>
       <div class="row"><button class="ghost" id="notifBtn">Enable prayer notifications</button></div>
       <p class="muted" style="margin-top:10px">Phone alarms are set in your Clock app. These alerts show while the app is open.</p>
+    </div>
+  </div>
+</section>
+
+<section id="learn">
+  <div class="banner"><img src="./me.jpg" alt="Learn" style="object-position:center 25%"><div class="cap">Learn a little every day.</div></div>
+  <div class="grid">
+    <div class="card">
+      <h2>Learning this week</h2>
+      <div class="big gold" id="lWeek">0 / 7 h</div>
+      <div class="bar"><i id="lBar"></i></div>
+      <div class="muted">Today: <b id="lToday">0 min</b></div>
+      <label for="lGoal">Daily learning goal (minutes)</label>
+      <input id="lGoal" type="number" min="10" max="600">
+    </div>
+    <div class="card">
+      <h2>Log a session</h2>
+      <label for="lMin">Minutes</label>
+      <input id="lMin" type="number" min="1" max="600" placeholder="e.g. 45">
+      <label for="lTopic">What did you learn?</label>
+      <input id="lTopic" placeholder="e.g. Claude prompts, Excel formulas">
+      <div class="row"><button id="lAdd">Save session</button></div>
+    </div>
+    <div class="card span">
+      <h2>Today's sessions</h2>
+      <div id="lList" class="checklist"></div>
     </div>
   </div>
 </section>
@@ -231,7 +272,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
       <div id="meals" class="checklist"></div>
     </div>
     <div class="card span">
-      <img src="./food.svg" alt="Healthy bowl illustration" class="art">
+      <div class="banner"><img src="./me.jpg" alt="Healthy food" style="object-position:center 40%"><div class="cap">Fuel your body well.</div></div>
       <h2>Simple balanced plate</h2>
       <p class="muted">Half vegetables, a quarter protein (lentils, eggs, chicken or fish), and a quarter whole grains (roti, rice or oats). Eat slowly and drink water through the day.</p>
     </div>
@@ -239,6 +280,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </section>
 
 <section id="progress">
+  <div class="banner"><img src="./me.jpg" alt="Progress" style="object-position:center 50%"><div class="cap">Small progress is still progress.</div></div>
   <div class="grid">
     <div class="card">
       <h2>Weight trend</h2>
@@ -255,6 +297,31 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
     <div class="card span">
       <h2>Overall</h2>
       <div class="muted" id="pTotal"></div>
+    </div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="banner"><img src="./me.jpg" alt="Review" style="object-position:center 30%"><div class="cap">Reflect, then grow.</div></div>
+  <div class="grid">
+    <div class="card span">
+      <h2>Weekly review</h2>
+      <div class="muted" id="rDay"></div>
+      <div id="rSum" style="margin-top:10px"></div>
+    </div>
+    <div class="card span">
+      <h2>This week's questions</h2>
+      <label for="rGood">What went well this week?</label>
+      <textarea id="rGood"></textarea>
+      <label for="rBetter">What could be better?</label>
+      <textarea id="rBetter"></textarea>
+      <label for="rNext">Top 3 priorities for next week</label>
+      <textarea id="rNext"></textarea>
+      <div class="row"><button id="rSave">Save review</button></div>
+    </div>
+    <div class="card span">
+      <h2>Recent reviews</h2>
+      <div id="rList" class="checklist"></div>
     </div>
   </div>
 </section>
@@ -309,13 +376,14 @@ function notify(title,body){toast(title+": "+body);if(!("Notification" in window
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cols=["#3ddc97","#e7b85c","#ffffff","#7aa7ff"];for(let i=0;i<40;i++){const s=document.createElement("span");s.style.background=cols[i%4];s.style.left="50%";s.style.top="35%";s.style.setProperty("--x",(Math.random()*360-180)+"px");s.style.setProperty("--y",(Math.random()*-320-60)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 
 function fresh(){return{start:today(),days:{},weights:[],settings:{wake:"05:00",times:{...DEFAULT_TIMES},water:8,minutes:60},running:null,notified:{}}}
-function normalize(d){d.settings=Object.assign({wake:"05:00",water:8,minutes:60},d.settings||{});d.settings.times=Object.assign({},DEFAULT_TIMES,d.settings.times||{});d.weights=d.weights||[];d.days=d.days||{};d.notified=d.notified||{};d.running=d.running||null;d.start=d.start||today();return d}
+function normalize(d){d.settings=Object.assign({wake:"05:00",water:8,minutes:60,learnDaily:60,dhikrGoal:100},d.settings||{});d.settings.times=Object.assign({},DEFAULT_TIMES,d.settings.times||{});d.weights=d.weights||[];d.days=d.days||{};d.notified=d.notified||{};d.reviews=d.reviews||{};d.running=d.running||null;d.start=d.start||today();return d}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.days&&d.settings)return normalize(d)}catch(e){}return fresh()}
 let data=load();
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function blank(){return{fit:null,mins:0,exo:{},meals:{},water:0,prayers:{},social:{},pomo:0,tasks:["","",""]}}
+function persist(){data.pomo=pomo;localStorage.setItem(KEY,JSON.stringify(data))}
+function save(){persist();render()}
+function blank(){return{fit:null,mins:0,exo:{},meals:{},water:0,prayers:{},social:{},pomo:0,tasks:["","",""],learn:[],dhikr:0}}
 function getRec(k){return data.days[k]||blank()}
-function rec(k){if(!data.days[k])data.days[k]=blank();const r=data.days[k];r.exo=r.exo||{};r.meals=r.meals||{};r.prayers=r.prayers||{};r.social=r.social||{};r.tasks=r.tasks||["","",""];return r}
+function rec(k){if(!data.days[k])data.days[k]=blank();const r=data.days[k];r.exo=r.exo||{};r.meals=r.meals||{};r.prayers=r.prayers||{};r.social=r.social||{};r.tasks=r.tasks||["","",""];r.learn=r.learn||[];r.dhikr=r.dhikr||0;return r}
 function fitState(k){const r=data.days[k];if(r&&r.fit)return r.fit;if(k<today()&&k>=data.start)return"missed";return null}
 function stats(){const t=today();let k=data.start,done=0,rest=0,miss=0,run=0,best=0;while(k<=t){const s=fitState(k);if(s==="done"){done++;run++}else if(s==="rest"){rest++;run++}else if(s==="missed"){miss++;run=0}best=Math.max(best,run);k=addDays(k,1)}return{done,rest,miss,streak:run,best}}
 
@@ -326,12 +394,13 @@ function startRun(app){if(data.running)stopRunning();data.running={app,at:Date.n
 function stopRunning(){if(!data.running)return;const ms=runMs(),r=rec(today());if(data.running.app==="workout")r.mins=(r.mins||0)+Math.round(ms/60000);else r.social[data.running.app]=(r.social[data.running.app]||0)+ms/1000;data.running=null}
 
 function nextPrayer(n){const nowS=n.getHours()*3600+n.getMinutes()*60+n.getSeconds();let best=null;PRAYERS.forEach(p=>{const[h,m]=(data.settings.times[p]||"00:00").split(":").map(Number);let secs=h*3600+m*60-nowS;if(secs<=0)secs+=86400;if(!best||secs<best.secs)best={name:p,secs}});return best}
-function prayerAlerts(n){if(n.getSeconds()>2)return;const hm=pad(n.getHours())+":"+pad(n.getMinutes());PRAYERS.forEach(p=>{if(data.settings.times[p]===hm){const key=today()+p;if(!data.notified[key]){data.notified[key]=1;localStorage.setItem(KEY,JSON.stringify(data));notify(p+" prayer","It is time for "+p+".")}}})}
+function prayerAlerts(n){if(n.getSeconds()>2)return;const hm=pad(n.getHours())+":"+pad(n.getMinutes());PRAYERS.forEach(p=>{if(data.settings.times[p]===hm){const key=today()+p;if(!data.notified[key]){data.notified[key]=1;persist();notify(p+" prayer","It is time for "+p+".")}}})}
 
-let pomo={work:true,left:1500,on:false};
-function pomoTick(){if(!pomo.on)return;pomo.left--;if(pomo.left>0)return;if(pomo.work){rec(today()).pomo++;pomo={work:false,left:300,on:true};notify("Focus session complete","Take a 5-minute break.");save()}else{pomo={work:true,left:1500,on:false};notify("Break over","Start your next focus session.")}}
+let pomo=Object.assign({work:true,left:1500,on:false,endAt:0},data.pomo||{});
+function pomoLeft(){return pomo.on?Math.max(0,Math.round((pomo.endAt-Date.now())/1000)):pomo.left}
+function pomoTick(){if(!pomo.on)return;if(pomoLeft()>0)return;if(pomo.work){rec(today()).pomo++;pomo={work:false,left:300,on:true,endAt:Date.now()+300000};notify("Focus session complete","Take a 5-minute break.");save()}else{pomo={work:true,left:1500,on:false,endAt:0};notify("Break over","Start your next focus session.");save()}}
 
-function renderInputs(){const r=getRec(today());$("wake").value=data.settings.wake;$("minutes").value=String(data.settings.minutes);$("waterGoal").value=data.settings.water;[0,1,2].forEach(i=>$("task"+i).value=r.tasks[i]||"")}
+function renderInputs(){const r=getRec(today());$("wake").value=data.settings.wake;$("minutes").value=String(data.settings.minutes);$("waterGoal").value=data.settings.water;[0,1,2].forEach(i=>$("task"+i).value=r.tasks[i]||"");$("lGoal").value=data.settings.learnDaily;$("dGoal").value=data.settings.dhikrGoal}
 function renderHome(){const t=today(),r=getRec(t),st=fitState(t),s=stats(),lbl={done:"Completed",rest:"Rest day",missed:"Missed"};$("hWorkout").textContent=lbl[st]||"Not logged";$("hWorkout").className="big "+(st==="done"?"good":st==="missed"?"bad":"");$("hStreak").textContent="Current streak: "+s.streak+" days";const pc=PRAYERS.filter(p=>r.prayers[p]).length;$("hPrayer").textContent=pc+" / 5";$("hPrayerBar").style.width=(pc/5*100)+"%";$("hScreenNote").textContent=SOCIAL.map(x=>x.name.split(" ")[0]+" "+x.limit).join(" · ")+" min limits";$("hFocus").textContent=r.pomo;$("hWater").textContent=r.water+" / "+data.settings.water;$("quote").textContent=QUOTES[new Date().getDate()%QUOTES.length];$("heroDay").textContent=DAYS[new Date().getDay()]+" · "+new Date().toLocaleDateString([],{day:"numeric",month:"long",year:"numeric"})}
 function renderFitness(){const t=today(),r=getRec(t),st=fitState(t),s=stats(),dow=new Date().getDay();$("fDay").textContent=PLAN[dow].t;$("exo").innerHTML=PLAN[dow].x.map((ex,i)=>`<label class="check ${r.exo[i]?"done":""}"><input type="checkbox" data-ex="${i}" ${r.exo[i]?"checked":""}><span>${ex}</span></label>`).join("");const running=data.running&&data.running.app==="workout";$("wStart").textContent=running?"Stop session":"Start session";$("wNote").textContent=st==="done"?"Done today. Great work.":st==="rest"?"Rest day logged. Your streak stays alive.":st==="missed"?"Marked as missed. Tomorrow is a new start.":"Not logged yet. Target: "+data.settings.minutes+" minutes.";$("sCur").textContent=s.streak+" days";$("sBest").textContent=s.best;$("sDone").textContent=s.done;$("sRest").textContent=s.rest;$("sMiss").textContent=s.miss;$("plan").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="day ${i===dow?"today":""}">${PLAN[i].t}</div>`).join("");renderYear()}
 function renderYear(){const t=today(),y=new Date().getFullYear();let d=new Date(y,0,1),html="";while(d.getFullYear()===y){const k=ymd(d);let cls;if(k>t)cls="future";else if(k<data.start)cls="pre";else cls=fitState(k)||"";if(k===t)cls+=" today";html+=`<button class="cell ${cls}" data-k="${k}" aria-label="${k} ${cls.trim()}"></button>`;d.setDate(d.getDate()+1)}$("year").innerHTML=html}
@@ -341,8 +410,14 @@ function renderProgress(){const w=data.weights,s=stats();$("wLatest").textConten
 function renderSocial(){const list=$("socialList");if(!list.children.length){list.innerHTML=SOCIAL.map(s=>`<div class="card"><h2>${s.name}</h2><div class="big" data-used></div><div class="muted">Limit ${s.limit} min per day</div><div class="bar"><i></i></div><div class="row"><button data-app="${s.id}"></button></div><div class="muted" data-msg style="margin-top:8px"></div></div>`).join("")}
   SOCIAL.forEach((s,idx)=>{const card=list.children[idx],mins=usedSec(s.id)/60,pct=Math.min(100,mins/s.limit*100),over=mins>=s.limit,warn=!over&&mins>=s.limit*0.8,run=data.running&&data.running.app===s.id;const used=card.querySelector("[data-used]");used.textContent=Math.floor(mins)+" / "+s.limit+" min";used.className="big "+(over?"bad":warn?"gold":"");card.querySelector(".bar").className="bar "+(over?"over":warn?"warn":"");card.querySelector(".bar i").style.width=pct+"%";const b=card.querySelector("button");b.textContent=run?"Stop timer":"Start timer";card.querySelector("[data-msg]").textContent=over?"Limit reached. Close the app now.":warn?"Almost at your limit.":"Within your limit."})}
 function renderLive(n=new Date()){renderSocial();renderPomo();const nx=nextPrayer(n);$("nextName").textContent=nx.name;$("hNext").textContent=nx.name;$("nextIn").textContent="in "+fmtHMS(nx.secs);$("hNextIn").textContent="in "+fmtHMS(nx.secs);const running=data.running&&data.running.app==="workout";$("wTimer").textContent=running?fmtHMS(runMs()/1000):fmtHMS(getRec(today()).mins*60);$("hScreen").textContent=Math.floor(SOCIAL.reduce((a,s)=>a+usedSec(s.id),0)/60)+" min"}
-function renderPomo(){$("pTime").textContent=mmss(pomo.left);$("pMode").textContent=pomo.work?"Focus session · 25 min":"Break · 5 min";$("pBtn").textContent=pomo.on?"Pause":"Start";$("pCount").textContent=getRec(today()).pomo}
-function render(){renderInputs();renderHome();renderFitness();renderPrayer();renderFood();renderProgress();renderLive()}
+function renderPomo(){$("pTime").textContent=mmss(pomoLeft());$("pMode").textContent=pomo.work?"Focus session · 25 min":"Break · 5 min";$("pBtn").textContent=pomo.on?"Pause":"Start";$("pCount").textContent=getRec(today()).pomo}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function weekStart(k){const[y,m,d]=k.split("-").map(Number);return addDays(k,-new Date(y,m-1,d).getDay())}
+function learnMins(k){return getRec(k).learn.reduce((a,x)=>a+x.m,0)}
+function renderLearn(){const t=today(),r=getRec(t),ws=weekStart(t),wk=[0,1,2,3,4,5,6].reduce((a,i)=>a+learnMins(addDays(ws,i)),0),goal=data.settings.learnDaily*7;$("lWeek").textContent=(wk/60).toFixed(1)+" / "+(goal/60).toFixed(1)+" h";$("lBar").style.width=Math.min(100,wk/goal*100)+"%";$("lToday").textContent=learnMins(t)+" min";$("lList").innerHTML=r.learn.map((x,i)=>`<div class="check"><span>${x.m} min · ${esc(x.topic)}</span><button class="ghost" data-del="${i}">Remove</button></div>`).join("")||'<p class="muted">No sessions logged today.</p>'}
+function renderDhikr(){const r=getRec(today()),g=data.settings.dhikrGoal;$("dCount").textContent=r.dhikr+" / "+g;$("dBar").style.width=Math.min(100,r.dhikr/g*100)+"%"}
+function renderReview(){const t=today(),days=[0,1,2,3,4,5,6].map(i=>addDays(t,-i));let w=0,rest=0,miss=0,pr=0,learn=0,dh=0;days.forEach(k=>{const s=fitState(k);if(s==="done")w++;else if(s==="rest")rest++;else if(s==="missed")miss++;const r=getRec(k);pr+=PRAYERS.filter(p=>r.prayers[p]).length;learn+=learnMins(k);dh+=r.dhikr||0});$("rDay").textContent=new Date().getDay()===0?"Sunday: time for your weekly review.":"You can do this review any day. It covers the last 7 days.";$("rSum").innerHTML=`<div class="stats"><div>Workouts<b class="good">${w}</b></div><div>Rest<b class="gold">${rest}</b></div><div>Missed<b class="bad">${miss}</b></div><div>Prayers<b>${pr}/35</b></div></div><div class="stats" style="margin-top:8px"><div>Learning<b>${(learn/60).toFixed(1)} h</b></div><div>Dhikr<b>${dh}</b></div></div>`;const cur=data.reviews[t]||{};$("rGood").value=cur.good||"";$("rBetter").value=cur.better||"";$("rNext").value=cur.next||"";$("rList").innerHTML=Object.keys(data.reviews).sort().reverse().slice(0,4).map(k=>{const v=data.reviews[k];return `<div class="check" style="display:block"><b>${k}</b><div class="muted">Went well: ${esc(v.good)}</div><div class="muted">Improve: ${esc(v.better)}</div></div>`}).join("")||'<p class="muted">No reviews saved yet.</p>'}
+function render(){renderInputs();renderHome();renderFitness();renderPrayer();renderFood();renderProgress();renderLearn();renderDhikr();renderReview();renderLive()}
 
 function drawWeights(){const c=$("wChart");if(!c)return;const x=c.getContext("2d"),w=c.width,h=c.height;x.clearRect(0,0,w,h);const pts=data.weights.slice(-14);if(!pts.length){x.fillStyle="#9fb3cf";x.font="16px system-ui";x.fillText("Add weight entries to see your trend",20,h/2);return}const vals=pts.map(p=>p.kg),lo=Math.min(...vals)-1,hi=Math.max(...vals)+1,rg=hi-lo||1;const X=i=>30+(w-60)*(pts.length<2?0.5:i/(pts.length-1)),Y=v=>h-30-(h-60)*(v-lo)/rg;x.strokeStyle="#22406a";x.lineWidth=1;for(let g=0;g<4;g++){const yy=30+g*(h-60)/3;x.beginPath();x.moveTo(20,yy);x.lineTo(w-15,yy);x.stroke()}x.strokeStyle="#3ddc97";x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(i),Y(p.kg)):x.moveTo(X(i),Y(p.kg)));x.stroke();pts.forEach((p,i)=>{x.fillStyle="#e7b85c";x.beginPath();x.arc(X(i),Y(p.kg),4,0,6.3);x.fill();x.fillStyle="#9fb3cf";x.font="11px system-ui";x.fillText(p.date.slice(5),X(i)-14,h-8)})}
 
@@ -366,8 +441,8 @@ $("socReset").onclick=()=>{if(!confirm("Reset today's screen time?"))return;stop
 $("prayerList").onchange=e=>{const d=e.target.dataset;if(d.p)rec(today()).prayers[d.p]=e.target.checked;else if(d.t)data.settings.times[d.t]=e.target.value;else return;save()};
 $("notifBtn").onclick=()=>{if(!("Notification" in window)){toast("Notifications are not supported here");return}Notification.requestPermission().then(p=>toast(p==="granted"?"Prayer notifications enabled":"Notifications not allowed"))};
 
-$("pBtn").onclick=()=>{pomo.on=!pomo.on;renderPomo()};
-$("pReset").onclick=()=>{pomo={work:true,left:1500,on:false};renderPomo()};
+$("pBtn").onclick=()=>{if(pomo.on){pomo.left=pomoLeft();pomo.on=false}else{pomo.endAt=Date.now()+pomo.left*1000;pomo.on=true}persist();renderPomo()};
+$("pReset").onclick=()=>{pomo={work:true,left:1500,on:false,endAt:0};persist();renderPomo()};
 [0,1,2].forEach(i=>$("task"+i).onchange=e=>{rec(today()).tasks[i]=e.target.value;save()});
 
 $("meals").onchange=e=>{const i=e.target.dataset.meal;if(i===undefined)return;rec(today()).meals[i]=e.target.checked;save()};
@@ -383,6 +458,16 @@ $("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new 
 $("wipeBtn").onclick=()=>{if(confirm("Delete all data in this browser? Export a backup first.")){localStorage.removeItem(KEY);location.reload()}};
 
 if(data.running&&Date.now()-data.running.at>MAX_RUN_MS){stopRunning();save();toast("A timer ran over 4 hours and was stopped. Extra time was not counted.")}
+$("lAdd").onclick=()=>{const m=+$("lMin").value,topic=$("lTopic").value.trim();if(!(m>0)){toast("Enter minutes");return}rec(today()).learn.push({m:Math.round(m),topic:topic||"Learning"});$("lTopic").value="";$("lMin").value="";save();toast("Session logged")};
+$("lList").onclick=e=>{const i=e.target.dataset.del;if(i===undefined)return;rec(today()).learn.splice(+i,1);save()};
+$("lGoal").onchange=e=>{data.settings.learnDaily=Math.max(10,+e.target.value||60);save()};
+function dhikrAdd(x){const r=rec(today()),g=data.settings.dhikrGoal;r.dhikr=(r.dhikr||0)+x;if(r.dhikr>=g&&r.dhikr-x<g)toast("Daily dhikr goal reached. MashaAllah!");save()}
+$("d1").onclick=()=>dhikrAdd(1);
+$("d33").onclick=()=>dhikrAdd(33);
+$("dReset").onclick=()=>{rec(today()).dhikr=0;save()};
+$("dGoal").onchange=e=>{data.settings.dhikrGoal=Math.max(1,+e.target.value||100);save()};
+$("rSave").onclick=()=>{data.reviews[today()]={good:$("rGood").value.trim(),better:$("rBetter").value.trim(),next:$("rNext").value.trim()};save();toast("Weekly review saved")};
+if(pomo.on&&pomoLeft()<=0)pomoTick();
 route();render();tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
